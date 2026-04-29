@@ -441,6 +441,36 @@
     text-wrap: balance;
   }
   .contacto__title em { font-weight: 300; }
+  .contacto__map {
+    margin: 0 0 80px;
+  }
+  .contacto__map iframe {
+    width: 100%;
+    height: 480px;
+    display: block;
+    border: 0;
+    background: #1f1814;
+  }
+  .contacto__map figcaption {
+    margin-top: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    opacity: 0.6;
+  }
+  .contacto__map figcaption a {
+    color: var(--trigo);
+    opacity: 1;
+    border-bottom: 1px solid rgba(193, 154, 79, 0.4);
+    padding-bottom: 2px;
+    transition: border-color 0.2s;
+  }
+  .contacto__map figcaption a:hover {
+    border-color: var(--trigo);
+  }
   .contacto__grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -550,6 +580,9 @@
     .contacto__grid { grid-template-columns: 1fr; gap: 32px; }
     .contacto__detail, .contacto__email { font-size: 22px; }
     .contacto__phone { font-size: 28px; }
+    .contacto__map { margin-bottom: 56px; }
+    .contacto__map iframe { height: 320px; }
+    .contacto__map figcaption { flex-direction: column; gap: 8px; }
     .cta { width: 100%; padding: 18px 24px; }
 
     .footer { flex-direction: column; gap: 12px; padding: 24px 28px; }
@@ -787,6 +820,18 @@
       <div class="contacto__num">IV — Hablemos</div>
       <h2 class="contacto__title">Ven a verlo.<br><em>O llámanos.</em></h2>
     </div>
+    <figure class="contacto__map">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3053.991869455466!2d-3.5896897236116314!3d40.053282377679345!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd4205794f9bd03f%3A0xdcdb313da62c14f0!2sSugarma!5e0!3m2!1ses!2ses!4v1777473607825!5m2!1ses!2ses"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        allowfullscreen
+        title="Ubicación del almacén Sugarma en Aranjuez"></iframe>
+      <figcaption>
+        <span>Fig. 02 · Cómo llegar — Aranjuez, Madrid</span>
+        <a href="https://www.google.com/maps/place/Sugarma" target="_blank" rel="noopener">Abrir en Google Maps →</a>
+      </figcaption>
+    </figure>
     <div class="contacto__grid">
       <div>
         <div class="contacto__label">Almacén</div>
