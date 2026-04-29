@@ -1,0 +1,820 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Sugarma — Almacén y distribución de semilla en Aranjuez</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Almacén familiar en Aranjuez (Madrid) dedicado al almacenamiento, paletizado y distribución de semilla de cereal por toda España desde 1978.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fbfaf6;
+    --ink: #1a1a17;
+    --ink-soft: #5c5a52;
+    --cream: #f0ece2;
+    --marron: #3d2f1f;
+    --trigo: #c19a4f;
+    --rojizo: #8a3a1f;
+    --borde: #dcd5c2;
+    --serif: "Cormorant Garamond", Georgia, serif;
+    --sans: "Inter", system-ui, -apple-system, sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+  h1, h2, h3, p { margin: 0; }
+  button { font-family: inherit; }
+
+  .eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  /* ---------- Nav ---------- */
+  .nav {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 32px 56px;
+    color: #fff;
+  }
+  .nav__brand {
+    font-family: var(--serif);
+    font-size: 30px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+  .nav__links {
+    display: flex;
+    gap: 36px;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+  }
+  .nav__links a { opacity: 0.85; transition: opacity 0.2s; }
+  .nav__links a:hover { opacity: 1; }
+  .nav__loc {
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    opacity: 0.8;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative;
+    height: 760px;
+    overflow: hidden;
+  }
+  .hero__img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .hero__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(20,15,10,0.55) 0%, rgba(20,15,10,0.15) 35%, rgba(20,15,10,0.7) 100%);
+  }
+  .hero__content {
+    position: absolute;
+    bottom: 80px;
+    left: 56px;
+    right: 56px;
+    color: #fff;
+  }
+  .hero__kicker {
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    opacity: 0.85;
+  }
+  .hero__title {
+    font-family: var(--serif);
+    font-size: 124px;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    font-weight: 400;
+    max-width: 1100px;
+    text-wrap: balance;
+  }
+  .hero__title em {
+    font-style: italic;
+    font-weight: 300;
+  }
+  .hero__foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: 56px;
+    gap: 60px;
+  }
+  .hero__lead {
+    font-size: 18px;
+    line-height: 1.5;
+    max-width: 460px;
+    opacity: 0.92;
+    text-wrap: pretty;
+  }
+  .hero__scroll {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.75;
+  }
+  .hero__scroll-line {
+    width: 60px;
+    height: 1px;
+    background: #fff;
+  }
+
+  /* ---------- Section frame ---------- */
+  .section {
+    padding: 160px 56px;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+  .section--head {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 80px;
+    margin-bottom: 80px;
+  }
+  .section__num {
+    padding-top: 12px;
+  }
+  .section__title {
+    font-family: var(--serif);
+    font-size: 80px;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    font-weight: 400;
+    text-wrap: balance;
+  }
+  .section__title em {
+    font-weight: 300;
+  }
+
+  /* ---------- Intro ---------- */
+  .intro {
+    padding: 160px 56px 120px;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+  .intro__grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 80px;
+  }
+  .intro__lead {
+    font-family: var(--serif);
+    font-size: 44px;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    font-weight: 400;
+    text-wrap: pretty;
+  }
+  .intro__lead em {
+    color: var(--rojizo);
+    font-style: italic;
+  }
+
+  /* ---------- Almacén ---------- */
+  .almacen {
+    padding: 0 56px 160px;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+  .almacen__photo {
+    position: relative;
+  }
+  .almacen__photo img {
+    width: 100%;
+    height: 600px;
+    object-fit: cover;
+    border-radius: 2px;
+  }
+  .almacen__caption {
+    position: absolute;
+    bottom: 32px;
+    left: 32px;
+    right: 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    color: #fff;
+  }
+  .almacen__caption-text {
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    opacity: 0.9;
+  }
+  .almacen__caption-fig {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+  .almacen__cols {
+    margin-top: 56px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 56px;
+  }
+  .almacen__col-label {
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--trigo);
+    margin-bottom: 12px;
+  }
+  .almacen__col-text {
+    font-family: var(--serif);
+    font-size: 26px;
+    line-height: 1.25;
+  }
+
+  /* ---------- Cifras ---------- */
+  .cifras {
+    background: var(--cream);
+    padding: 120px 56px;
+    border-top: 1px solid var(--borde);
+    border-bottom: 1px solid var(--borde);
+  }
+  .cifras__grid {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+  }
+  .cifras__item {
+    border-top: 1px solid var(--borde);
+    padding-top: 24px;
+  }
+  .cifras__num {
+    font-family: var(--serif);
+    font-size: 96px;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    font-weight: 400;
+    color: var(--marron);
+    margin-bottom: 8px;
+  }
+  .cifras__label {
+    font-size: 13px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  /* ---------- Cobertura ---------- */
+  .cobertura__body {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 64px;
+    align-items: center;
+  }
+  .cobertura__map {
+    width: 100%;
+  }
+  .cobertura__lead {
+    font-size: 18px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    text-wrap: pretty;
+  }
+  .cobertura__times {
+    margin-top: 40px;
+    display: grid;
+    gap: 20px;
+  }
+  .cobertura__row {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--borde);
+  }
+  .cobertura__time {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-style: italic;
+    color: var(--rojizo);
+  }
+  .cobertura__zone {
+    font-size: 14px;
+    color: var(--ink);
+  }
+
+  /* ---------- Semillas ---------- */
+  .semillas {
+    padding: 160px 56px;
+    background: var(--cream);
+    border-top: 1px solid var(--borde);
+  }
+  .semillas__inner {
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+  .semillas__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+  }
+  .semilla {
+    border-top: 1px solid var(--marron);
+    padding-top: 24px;
+  }
+  .semilla__num {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+  }
+  .semilla__name {
+    font-family: var(--serif);
+    font-size: 44px;
+    line-height: 1;
+    margin-bottom: 4px;
+    font-weight: 400;
+  }
+  .semilla__sub {
+    font-family: var(--serif);
+    font-size: 16px;
+    font-style: italic;
+    color: var(--rojizo);
+    margin-bottom: 20px;
+  }
+  .semilla__desc {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    text-wrap: pretty;
+  }
+  .semillas__note {
+    margin-top: 56px;
+    font-size: 14px;
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+
+  /* ---------- Cita ---------- */
+  .cita {
+    padding: 180px 56px;
+    text-align: center;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .cita__attr {
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--trigo);
+    margin-bottom: 40px;
+  }
+  .cita__quote {
+    font-family: var(--serif);
+    font-size: 56px;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--marron);
+    text-wrap: balance;
+  }
+
+  /* ---------- Contacto ---------- */
+  .contacto {
+    padding: 160px 56px;
+    background: var(--marron);
+    color: var(--bg);
+  }
+  .contacto__inner {
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+  .contacto__head {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 80px;
+    margin-bottom: 80px;
+  }
+  .contacto__num {
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    opacity: 0.6;
+    padding-top: 12px;
+  }
+  .contacto__title {
+    font-family: var(--serif);
+    font-size: 96px;
+    line-height: 1;
+    letter-spacing: -0.025em;
+    font-weight: 400;
+    text-wrap: balance;
+  }
+  .contacto__title em { font-weight: 300; }
+  .contacto__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 56px;
+    padding-top: 40px;
+    border-top: 1px solid var(--trigo);
+  }
+  .contacto__label {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.6;
+    margin-bottom: 16px;
+  }
+  .contacto__detail {
+    font-family: var(--serif);
+    font-size: 26px;
+    line-height: 1.25;
+  }
+  .contacto__phone {
+    font-family: var(--serif);
+    font-size: 36px;
+  }
+  .contacto__hours {
+    font-size: 14px;
+    margin-top: 8px;
+    opacity: 0.8;
+  }
+  .contacto__email {
+    font-family: var(--serif);
+    font-size: 26px;
+  }
+  .cta {
+    margin-top: 64px;
+    background: var(--trigo);
+    color: var(--marron);
+    border: none;
+    padding: 20px 40px;
+    font-size: 14px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .cta:hover { background: #d2ad62; }
+
+  /* ---------- Footer ---------- */
+  .footer {
+    padding: 32px 56px;
+    background: #0f0c08;
+    color: var(--cream);
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    display: flex;
+    justify-content: space-between;
+    opacity: 0.85;
+  }
+  .footer__links {
+    display: flex;
+    gap: 28px;
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 960px) {
+    .nav { padding: 24px 28px; gap: 16px; flex-wrap: wrap; }
+    .nav__links { gap: 20px; font-size: 12px; }
+    .nav__loc { display: none; }
+
+    .hero { height: auto; min-height: 640px; }
+    .hero__content { left: 28px; right: 28px; bottom: 56px; }
+    .hero__title { font-size: 64px; }
+    .hero__foot { flex-direction: column; align-items: flex-start; gap: 32px; }
+    .hero__lead { font-size: 16px; }
+
+    .section, .intro, .almacen, .semillas__inner { padding-left: 28px; padding-right: 28px; }
+    .section { padding-top: 96px; padding-bottom: 96px; }
+    .intro { padding-top: 96px; padding-bottom: 64px; }
+    .almacen { padding-bottom: 96px; }
+    .semillas { padding: 96px 28px; }
+    .contacto { padding: 96px 28px; }
+    .cifras { padding: 80px 28px; }
+    .cita { padding: 120px 28px; }
+
+    .intro__grid,
+    .section--head,
+    .contacto__head { grid-template-columns: 1fr; gap: 24px; }
+    .intro__lead { font-size: 28px; }
+    .section__title { font-size: 48px; }
+    .contacto__title { font-size: 56px; }
+
+    .almacen__photo img { height: 360px; }
+    .almacen__caption { left: 20px; right: 20px; bottom: 20px; }
+    .almacen__cols { grid-template-columns: 1fr; gap: 32px; }
+    .almacen__col-text { font-size: 22px; }
+
+    .cifras__grid { grid-template-columns: repeat(2, 1fr); gap: 28px; }
+    .cifras__num { font-size: 64px; }
+
+    .cobertura__body { grid-template-columns: 1fr; gap: 40px; }
+
+    .semillas__grid { grid-template-columns: repeat(2, 1fr); gap: 28px; }
+    .semilla__name { font-size: 36px; }
+
+    .cita__quote { font-size: 30px; }
+
+    .contacto__grid { grid-template-columns: 1fr; gap: 32px; }
+    .contacto__detail, .contacto__email { font-size: 22px; }
+    .contacto__phone { font-size: 28px; }
+    .cta { width: 100%; padding: 18px 24px; }
+
+    .footer { flex-direction: column; gap: 12px; padding: 24px 28px; }
+  }
+
+  @media (max-width: 520px) {
+    .hero__title { font-size: 48px; }
+    .cifras__grid { grid-template-columns: 1fr; }
+    .semillas__grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav__brand">Sugarma</div>
+  <nav class="nav__links">
+    <a href="#e-Casa">Casa</a>
+    <a href="#e-Almacen">Almacén</a>
+    <a href="#e-Cobertura">Cobertura</a>
+    <a href="#e-Semilla">Semilla</a>
+    <a href="#e-Contacto">Contacto</a>
+  </nav>
+  <div class="nav__loc">Aranjuez · Madrid</div>
+</header>
+
+<section class="hero">
+  <img class="hero__img" src="assets/almacen-exterior.webp" alt="Vista exterior del almacén Sugarma en Aranjuez">
+  <div class="hero__overlay"></div>
+  <div class="hero__content">
+    <div class="hero__kicker">Almacén · Logística · Distribución de semilla — desde 1978</div>
+    <h1 class="hero__title">La semilla<br><em>pasa por aquí.</em></h1>
+    <div class="hero__foot">
+      <p class="hero__lead">Un almacén familiar en la vega del Tajo donde guardamos, paletizamos y movemos cereal hacia los campos y cooperativas de toda España.</p>
+      <div class="hero__scroll">
+        <span>Bajar</span>
+        <span class="hero__scroll-line"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="e-Casa" class="intro">
+  <div class="intro__grid">
+    <div class="eyebrow">I — La casa</div>
+    <p class="intro__lead">Llevamos cuarenta y siete años haciendo lo mismo: <em>recibir grano, apilarlo bien, y mandarlo donde haga falta</em>. Lo que ha cambiado son los kilómetros.</p>
+  </div>
+</section>
+
+<section id="e-Almacen" class="almacen">
+  <figure class="almacen__photo">
+    <img src="assets/camion-cargando.webp" alt="Camión cargando palés en el almacén">
+    <figcaption class="almacen__caption">
+      <span class="almacen__caption-text">Muelle 2 · 06:30 h · cargando para Galicia</span>
+      <span class="almacen__caption-fig">Fig. 01</span>
+    </figcaption>
+  </figure>
+  <div class="almacen__cols">
+    <div>
+      <div class="almacen__col-label">Almacenamiento</div>
+      <div class="almacen__col-text">Naves ventiladas, control de humedad y rotación FIFO sobre palé europeo.</div>
+    </div>
+    <div>
+      <div class="almacen__col-label">Carga</div>
+      <div class="almacen__col-text">Tres muelles operativos, carretillas eléctricas, recepción concertada las 24 horas.</div>
+    </div>
+    <div>
+      <div class="almacen__col-label">Distribución</div>
+      <div class="almacen__col-text">Flota propia y colaboradora. Camión completo, grupaje y entregas a cooperativas.</div>
+    </div>
+  </div>
+</section>
+
+<section class="cifras">
+  <div class="cifras__grid">
+    <div class="cifras__item">
+      <div class="cifras__num">47</div>
+      <div class="cifras__label">años</div>
+    </div>
+    <div class="cifras__item">
+      <div class="cifras__num">8.500</div>
+      <div class="cifras__label">m² cubiertos</div>
+    </div>
+    <div class="cifras__item">
+      <div class="cifras__num">12K</div>
+      <div class="cifras__label">t capacidad</div>
+    </div>
+    <div class="cifras__item">
+      <div class="cifras__num">47</div>
+      <div class="cifras__label">provincias</div>
+    </div>
+  </div>
+</section>
+
+<section id="e-Cobertura" class="section">
+  <div class="section--head">
+    <div class="eyebrow section__num">II — Cobertura</div>
+    <h2 class="section__title">En el centro,<br><em>cerca de todo.</em></h2>
+  </div>
+  <div class="cobertura__body">
+    <svg class="cobertura__map" viewBox="100 80 580 400" aria-label="Mapa de cobertura nacional desde Aranjuez">
+      <path d="M 175 105 Q 230 85, 310 100 Q 400 90, 470 110 Q 540 120, 600 165 Q 640 200, 615 250 Q 580 290, 540 295 Q 510 310, 500 340 Q 480 395, 440 415 Q 380 430, 320 425 Q 250 420, 215 395 Q 180 365, 165 320 Q 145 270, 145 220 Q 150 155, 175 105 Z" fill="none" stroke="#3d2f1f" stroke-width="1"/>
+      <circle cx="635" cy="285" r="6" fill="none" stroke="#3d2f1f" stroke-width="1"/>
+      <circle cx="660" cy="290" r="4" fill="none" stroke="#3d2f1f" stroke-width="1"/>
+
+      <line x1="380" y1="270" x2="380" y2="250" stroke="#c19a4f" stroke-width="0.6"/>
+      <line x1="380" y1="270" x2="580" y2="215" stroke="#c19a4f" stroke-width="0.6"/>
+      <line x1="380" y1="270" x2="500" y2="305" stroke="#c19a4f" stroke-width="0.6"/>
+      <line x1="380" y1="270" x2="270" y2="405" stroke="#c19a4f" stroke-width="0.6"/>
+      <line x1="380" y1="270" x2="490" y2="215" stroke="#c19a4f" stroke-width="0.6"/>
+      <line x1="380" y1="270" x2="430" y2="130" stroke="#c19a4f" stroke-width="0.6"/>
+      <line x1="380" y1="270" x2="175" y2="110" stroke="#c19a4f" stroke-width="0.6"/>
+      <line x1="380" y1="270" x2="470" y2="380" stroke="#c19a4f" stroke-width="0.6"/>
+      <line x1="380" y1="270" x2="320" y2="195" stroke="#c19a4f" stroke-width="0.6"/>
+      <line x1="380" y1="270" x2="360" y2="405" stroke="#c19a4f" stroke-width="0.6"/>
+      <line x1="380" y1="270" x2="250" y2="220" stroke="#c19a4f" stroke-width="0.6"/>
+
+      <g>
+        <circle cx="380" cy="270" r="6" fill="#8a3a1f"/>
+        <text x="392" y="274" font-size="13" font-family="Cormorant Garamond, serif" fill="#1a1a17" font-style="italic">Aranjuez</text>
+      </g>
+      <g>
+        <circle cx="380" cy="250" r="3" fill="#3d2f1f"/>
+        <text x="386" y="254" font-size="10" font-family="Cormorant Garamond, serif" fill="#1a1a17">Madrid</text>
+      </g>
+      <g>
+        <circle cx="580" cy="215" r="3" fill="#3d2f1f"/>
+        <text x="586" y="219" font-size="10" font-family="Cormorant Garamond, serif" fill="#1a1a17">Barcelona</text>
+      </g>
+      <g>
+        <circle cx="500" cy="305" r="3" fill="#3d2f1f"/>
+        <text x="506" y="309" font-size="10" font-family="Cormorant Garamond, serif" fill="#1a1a17">Valencia</text>
+      </g>
+      <g>
+        <circle cx="270" cy="405" r="3" fill="#3d2f1f"/>
+        <text x="276" y="409" font-size="10" font-family="Cormorant Garamond, serif" fill="#1a1a17">Sevilla</text>
+      </g>
+      <g>
+        <circle cx="490" cy="215" r="3" fill="#3d2f1f"/>
+        <text x="496" y="219" font-size="10" font-family="Cormorant Garamond, serif" fill="#1a1a17">Zaragoza</text>
+      </g>
+      <g>
+        <circle cx="430" cy="130" r="3" fill="#3d2f1f"/>
+        <text x="436" y="134" font-size="10" font-family="Cormorant Garamond, serif" fill="#1a1a17">Bilbao</text>
+      </g>
+      <g>
+        <circle cx="175" cy="110" r="3" fill="#3d2f1f"/>
+        <text x="181" y="114" font-size="10" font-family="Cormorant Garamond, serif" fill="#1a1a17">Coruña</text>
+      </g>
+      <g>
+        <circle cx="470" cy="380" r="3" fill="#3d2f1f"/>
+        <text x="476" y="384" font-size="10" font-family="Cormorant Garamond, serif" fill="#1a1a17">Murcia</text>
+      </g>
+      <g>
+        <circle cx="320" cy="195" r="3" fill="#3d2f1f"/>
+        <text x="326" y="199" font-size="10" font-family="Cormorant Garamond, serif" fill="#1a1a17">Valladolid</text>
+      </g>
+      <g>
+        <circle cx="360" cy="405" r="3" fill="#3d2f1f"/>
+        <text x="366" y="409" font-size="10" font-family="Cormorant Garamond, serif" fill="#1a1a17">Granada</text>
+      </g>
+      <g>
+        <circle cx="250" cy="220" r="3" fill="#3d2f1f"/>
+        <text x="256" y="224" font-size="10" font-family="Cormorant Garamond, serif" fill="#1a1a17">Salamanca</text>
+      </g>
+    </svg>
+    <div>
+      <p class="cobertura__lead">Aranjuez nos sitúa a 47 km de Madrid y a un acceso directo de la A-4 y la R-4. Salimos de noche y entregamos al amanecer en cualquier provincia peninsular.</p>
+      <div class="cobertura__times">
+        <div class="cobertura__row">
+          <div class="cobertura__time">24 h</div>
+          <div class="cobertura__zone">Centro · Madrid · Castilla-La Mancha</div>
+        </div>
+        <div class="cobertura__row">
+          <div class="cobertura__time">24-36 h</div>
+          <div class="cobertura__zone">Andalucía · Levante · Extremadura</div>
+        </div>
+        <div class="cobertura__row">
+          <div class="cobertura__time">36-48 h</div>
+          <div class="cobertura__zone">Norte · Cataluña · Galicia · Aragón</div>
+        </div>
+        <div class="cobertura__row">
+          <div class="cobertura__time">Concertado</div>
+          <div class="cobertura__zone">Baleares · Canarias (vía puerto)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="e-Semilla" class="semillas">
+  <div class="semillas__inner">
+    <div class="section--head">
+      <div class="eyebrow section__num">III — Semilla</div>
+      <h2 class="section__title">Cuatro cereales, <em>una manera</em><br>de tratarlos.</h2>
+    </div>
+    <div class="semillas__grid">
+      <article class="semilla">
+        <div class="semilla__num">Nº 01</div>
+        <div class="semilla__name">Trigo</div>
+        <div class="semilla__sub">Triticum aestivum</div>
+        <div class="semilla__desc">Blando, duro, panificable y forrajero. Campañas de junio a septiembre.</div>
+      </article>
+      <article class="semilla">
+        <div class="semilla__num">Nº 02</div>
+        <div class="semilla__name">Maíz</div>
+        <div class="semilla__sub">Zea mays</div>
+        <div class="semilla__desc">Grano y forraje. Variedades certificadas para siembra y consumo.</div>
+      </article>
+      <article class="semilla">
+        <div class="semilla__num">Nº 03</div>
+        <div class="semilla__name">Cebada</div>
+        <div class="semilla__sub">Hordeum vulgare</div>
+        <div class="semilla__desc">Cervecera de dos carreras y forrajera de seis. Saca y granel.</div>
+      </article>
+      <article class="semilla">
+        <div class="semilla__num">Nº 04</div>
+        <div class="semilla__name">Girasol</div>
+        <div class="semilla__sub">Helianthus annuus</div>
+        <div class="semilla__desc">Oleico y alto oleico. Almacenamiento ventilado y rotación rápida.</div>
+      </article>
+    </div>
+    <div class="semillas__note">También avena, centeno, leguminosas (guisante, veza, garbanzo) y mezclas a petición.</div>
+  </div>
+</section>
+
+<section class="cita">
+  <div class="cita__attr">— Pedro Ramos, transportista colaborador desde 2003</div>
+  <p class="cita__quote">“Cargas en Sugarma a las seis de la mañana y para las once estás en Sevilla. Y si llamas al móvil, te coge Marisa, no un buzón.”</p>
+</section>
+
+<section id="e-Contacto" class="contacto">
+  <div class="contacto__inner">
+    <div class="contacto__head">
+      <div class="contacto__num">IV — Hablemos</div>
+      <h2 class="contacto__title">Ven a verlo.<br><em>O llámanos.</em></h2>
+    </div>
+    <div class="contacto__grid">
+      <div>
+        <div class="contacto__label">Almacén</div>
+        <div class="contacto__detail">Ctra. de Andalucía,<br>km 47. 28300<br>Aranjuez, Madrid.</div>
+      </div>
+      <div>
+        <div class="contacto__label">Teléfono</div>
+        <div class="contacto__phone">918 91 00 00</div>
+        <div class="contacto__hours">L-V 7:00 — 19:00 · S 8:00 — 14:00</div>
+      </div>
+      <div>
+        <div class="contacto__label">Correo</div>
+        <div class="contacto__email">contacto@sugarma.es</div>
+        <div class="contacto__hours">Respuesta en el mismo día laborable</div>
+      </div>
+    </div>
+    <button type="button" class="cta">Solicitar presupuesto →</button>
+  </div>
+</section>
+
+<footer class="footer">
+  <div>Sugarma S.L. · CIF B-12345678 · Aranjuez, Madrid</div>
+  <div class="footer__links">
+    <span>Aviso legal</span>
+    <span>Privacidad</span>
+    <span>© 2026</span>
+  </div>
+</footer>
+
+</body>
+</html>
